@@ -151,13 +151,25 @@ export type Stroke = {
 };
 export type Shape = {
   id: string;
-  type: 'line' | 'circle' | 'parabola';
+  type: 'line' | 'circle' | 'parabola' | 'rect';
   color: string;
   width: number;
   x1: number;
   y1: number;
   x2: number;
   y2: number;
+  /** 抛物线（新模型：顶点 + 开口方向/宽度/曲率） */
+  cx?: number;
+  cy?: number;
+  len?: number;
+  a?: number;
+  rot?: number;
+  /** 错题框（rect）：左上角 + 宽高 + 错题序号 */
+  x?: number;
+  y?: number;
+  w?: number;
+  h?: number;
+  no?: number;
 };
 export type PageContent = { pageNo: number; strokes: Stroke[]; shapes: Shape[]; texts: any[] };
 export type NoteContent = { version: number; pages: PageContent[] };

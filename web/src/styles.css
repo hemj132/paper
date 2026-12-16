@@ -215,35 +215,165 @@ a { color: var(--accent); text-decoration: none; }
 .qtable .input { height: 30px; }
 .logbox { font-family: var(--mono); font-size: 12px; color: var(--ink2); background: #f8f5ee; border-radius: var(--r); padding: 10px 12px; max-height: 150px; overflow: auto; white-space: pre-wrap; }
 
-/* ---------- review ---------- */
-.review { display: flex; flex-direction: column; height: 100%; background: var(--desk); }
-.rv-top { flex: none; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 5; }
-.rv-title { min-width: 0; flex: 1; }
-.rv-title b { display: block; font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rv-title span { display: block; font-size: 11.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.savechip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; background: #f1efe9; color: var(--ink2); white-space: nowrap; }
-.savechip.saved { background: #e6f4ea; color: #1e6b30; }
-.savechip.saving { background: #e8effc; color: #1d55d6; }
-.savechip.error { background: #fdeaea; color: var(--bad); cursor: pointer; }
-.rv-body { flex: 1; min-height: 0; position: relative; display: flex; }
-.rv-stage { flex: 1; min-width: 0; position: relative; overflow: hidden; }
-.rv-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-.rv-stage.tool-select canvas { cursor: grab; }
-.rv-stage.tool-eraser canvas { cursor: cell; }
-.rv-tools { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sh2); z-index: 4; }
-.tool-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--ink2); position: relative; }
-.tool-btn:hover { background: #0000000a; color: var(--ink); }
-.tool-btn.on { background: var(--accent); color: #fff; }
-.tool-sep { height: 1px; background: var(--line2); margin: 3px 4px; }
-.rv-side { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 4; }
-.rv-chip { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; font-size: 12px; box-shadow: var(--sh1); color: var(--ink2); }
-.rv-chip:hover { color: var(--ink); }
-.rv-pager { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--sh2); font-size: 12.5px; z-index: 4; }
-.rv-palette { position: absolute; left: 62px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 5px; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh2); z-index: 4; }
-.swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; }
-.swatch.on { border-color: var(--ink); }
-.rv-banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #fff7e8; border: 1px solid #f0d9b0; border-radius: 12px; font-size: 12.5px; color: #7a4c00; box-shadow: var(--sh2); z-index: 4; max-width: 92%; }
-.rv-banner.offline { background: #fdeaea; border-color: #f0c4c4; color: #9c1f1f; }
+/* ---------- review · 讲评主页面（参考 讲评主页面.html 原型） ---------- */
+.rvapp { position: fixed; inset: 0; overflow: hidden; background: var(--desk); color: var(--ink); font-family: var(--sans); --rbs: clamp(46px, 4.1vw, 64px); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+.rvapp button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.rvapp .rv-ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+
+/* 顶栏 */
+.rvapp .rv-top { position: absolute; inset: 0 0 auto 0; height: 52px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); }
+.rvapp .rv-brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; white-space: nowrap; color: var(--ink); }
+.rvapp .rv-brand:hover { color: var(--ink); }
+.rvapp .rv-brand i { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+.rvapp .rv-brand i .rv-ico { width: 16px; height: 16px; stroke-width: 2; }
+.rvapp .rv-doc { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; padding-left: 12px; border-left: 1px solid var(--line); }
+.rvapp .rv-doc b { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44vw; }
+.rvapp .rv-doc span { font-size: 11.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+.rvapp .rv-save { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink2); white-space: nowrap; cursor: default; }
+.rvapp .rv-save.is-error { cursor: pointer; color: var(--bad); }
+.rvapp .rv-save i { width: 7px; height: 7px; border-radius: 50%; background: #2f9e44; flex: 0 0 auto; }
+.rvapp .rv-save.is-saving i, .rvapp .rv-save.is-dirty i { background: #f08c00; animation: rvpulse 0.9s infinite; }
+.rvapp .rv-save.is-error i { background: #e03131; }
+@keyframes rvpulse { 50% { opacity: 0.25; } }
+.rvapp .rv-ro { height: 34px; padding: 0 12px; border-radius: 9px; background: #fff4e0; color: #8a5a00; border: 1px solid #f0d9a8; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap; }
+.rvapp .rv-ro i { width: 7px; height: 7px; border-radius: 50%; background: #f08c00; flex: 0 0 auto; }
+.rvapp .rv-chip { height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: #fbf9f4; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap; }
+.rvapp .rv-chip:hover, .rvapp .rv-chip.on { background: #f3f0e7; }
+.rvapp .rv-chip .n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.rvapp .rv-chip.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* 画布区 */
+.rvapp .rv-stage { position: absolute; inset: 52px 0 0 0; overflow: auto; touch-action: none; overscroll-behavior: contain; background: var(--desk); cursor: crosshair; scrollbar-width: thin; }
+.rvapp .rv-stage.t-pan { cursor: grab; }
+.rvapp .rv-stage.t-pan.is-down { cursor: grabbing; }
+.rvapp .rv-stage.t-select { cursor: default; }
+.rvapp .rv-sizer { position: relative; margin: 0 auto; }
+.rvapp .rv-pages { position: absolute; left: 24px; top: 24px; transform-origin: 0 0; }
+.rvapp .rv-pg { position: relative; background: #fff; margin: 0 0 26px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 10px 28px rgba(0, 0, 0, 0.07); overflow: hidden; }
+.rvapp .rv-pg:last-child { margin-bottom: 0; }
+.rvapp .rv-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.rvapp .rv-ink { position: absolute; left: 0; top: 0; pointer-events: none; }
+.rvapp .rv-pno { position: absolute; right: 14px; bottom: 8px; font: 12px var(--mono); color: #a39d8f; pointer-events: none; background: rgba(255, 255, 255, 0.72); padding: 1px 6px; border-radius: 5px; }
+.rvapp .rv-ov { position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none; }
+
+/* 底部工具坞 */
+.rvapp .rv-dock { position: fixed; left: 0; right: 0; bottom: 14px; margin: 0 auto; width: fit-content; z-index: 70; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: calc(100vw - 12px); pointer-events: auto; transition: opacity 0.16s; }
+.rvapp.is-drawing .rv-dock { opacity: 0.16; pointer-events: none; }
+.rvapp .rv-bar { pointer-events: auto; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 17px; background: rgba(26, 25, 23, 0.94); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(255, 255, 255, 0.07) inset; max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; }
+.rvapp .rv-bar::-webkit-scrollbar { display: none; }
+.rvapp .rv-toolbar { flex-wrap: wrap; justify-content: center; row-gap: 4px; overflow: visible; }
+.rvapp .rv-toolbar .rv-brk { flex-basis: 100%; height: 0; margin: 0; }
+.rvapp .rv-toolbar .brk-sep { display: none; }
+@media (min-width: 1180px) { .rvapp .rv-toolbar { flex-wrap: nowrap; } .rvapp .rv-toolbar .rv-brk { display: none; } .rvapp .rv-toolbar .brk-sep { display: block; } }
+.rvapp .rv-tb { flex: 0 0 auto; width: var(--rbs); height: var(--rbs); border-radius: 12px; color: var(--bar-txt); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; line-height: 1; white-space: nowrap; transition: background 0.12s; }
+.rvapp .rv-tb .rv-ico { width: calc(var(--rbs) * 0.42); height: calc(var(--rbs) * 0.42); stroke-width: 1.7; pointer-events: none; }
+.rvapp .rv-tb:hover { background: rgba(255, 255, 255, 0.09); }
+.rvapp .rv-tb:active { background: rgba(255, 255, 255, 0.2); }
+.rvapp .rv-tb.on { background: var(--accent); color: #fff; }
+.rvapp .rv-tb[disabled] { opacity: 0.34; pointer-events: none; }
+.rvapp .rv-tb.wide { width: auto; padding: 0 12px; font-size: 12.5px; gap: 5px; }
+.rvapp .rv-sep { flex: 0 0 auto; width: 1px; align-self: stretch; margin: 8px 3px; background: rgba(255, 255, 255, 0.14); }
+.rvapp .rv-grip { flex: 0 0 auto; width: 22px; align-self: stretch; display: grid; place-items: center; color: var(--bar-dim); cursor: grab; touch-action: none; border-radius: 8px; }
+.rvapp .rv-grip:active { cursor: grabbing; }
+.rvapp .rv-grip .rv-ico { width: 18px; height: 18px; stroke-width: 2.4; }
+.rvapp .rv-pgind { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; color: var(--bar-txt); }
+.rvapp .rv-pgind span { min-width: 54px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rvapp .rv-pgind .rv-tb { width: calc(var(--rbs) * 0.72); height: calc(var(--rbs) * 0.72); }
+
+/* 属性条 / 选中条 */
+.rvapp .rv-propbar, .rvapp .rv-selbar { padding: 6px 8px; gap: 6px; background: rgba(250, 248, 243, 0.97); color: var(--ink); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.08); flex-wrap: wrap; justify-content: center; row-gap: 6px; overflow: visible; touch-action: none; }
+.rvapp .rv-lbl { font-size: 12px; color: var(--ink2); padding: 0 2px 0 6px; white-space: nowrap; }
+.rvapp .rv-sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22); flex: 0 0 auto; padding: 0; }
+.rvapp .rv-sw.on { box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px rgba(37, 99, 235, 0.14); }
+.rvapp .rv-propbar input[type='color'] { width: 34px; height: 34px; border: 0; padding: 0; background: none; border-radius: 50%; overflow: hidden; flex: 0 0 auto; cursor: pointer; }
+.rvapp .rv-seg { display: flex; background: #ece8de; border-radius: 10px; padding: 3px; gap: 2px; flex: 0 0 auto; }
+.rvapp .rv-seg button { height: 34px; min-width: 42px; padding: 0 10px; border-radius: 8px; font-size: 13px; color: var(--ink2); display: inline-flex; align-items: center; justify-content: center; }
+.rvapp .rv-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14); font-weight: 600; }
+.rvapp .rv-seg button .dot { display: block; border-radius: 50%; background: currentColor; }
+.rvapp .rv-vsep { width: 1px; align-self: stretch; margin: 6px 2px; background: var(--line); }
+.rvapp .rv-selbar .rv-sb { height: 40px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1); display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; white-space: nowrap; flex: 0 0 auto; }
+.rvapp .rv-selbar .rv-sb:hover { background: #f1eee6; }
+.rvapp .rv-selbar .rv-sb:active { transform: translateY(1px); }
+.rvapp .rv-selbar .rv-sb.danger { color: #c2402a; }
+.rvapp .rv-selbar .rv-sb .rv-ico { width: 16px; height: 16px; }
+.rvapp .rv-selbar .tag { font-size: 12px; color: var(--ink2); padding: 0 4px 0 6px; white-space: nowrap; background: none; height: auto; }
+.rvapp .rv-dir { display: flex; gap: 2px; background: #ece8de; border-radius: 10px; padding: 3px; }
+.rvapp .rv-dir button { width: 38px; height: 34px; border-radius: 8px; font-size: 13px; color: var(--ink2); }
+.rvapp .rv-dir button.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14); }
+
+/* 侧边停靠 */
+.rvapp.dock-left .rv-dock, .rvapp.dock-right .rv-dock { --rbs: 46px; left: 12px; right: auto; top: 60px; bottom: 14px; margin-top: auto; margin-bottom: auto; transform: none; flex-direction: row; align-items: flex-start; gap: 6px; width: max-content; max-width: calc(100vw - 24px); max-height: calc(100vh - 82px); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.rvapp.dock-left .rv-dock::-webkit-scrollbar, .rvapp.dock-right .rv-dock::-webkit-scrollbar { display: none; }
+.rvapp.dock-right .rv-dock { left: auto; right: 12px; }
+.rvapp.dock-left .rv-toolbar, .rvapp.dock-right .rv-toolbar { order: 1; display: grid; grid-template-columns: repeat(2, var(--rbs)); gap: 5px; padding: 8px; border-radius: 17px; flex-wrap: nowrap; overflow: visible; max-width: none; touch-action: auto; justify-content: center; }
+.rvapp.dock-left .rv-propbar, .rvapp.dock-right .rv-propbar, .rvapp.dock-left .rv-selbar, .rvapp.dock-right .rv-selbar { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px; border-radius: 17px; flex-wrap: nowrap; overflow: visible; max-width: none; touch-action: auto; width: calc(var(--rbs) * 2 + 10px); }
+.rvapp.dock-left .rv-propbar { order: 2; }
+.rvapp.dock-left .rv-selbar { order: 3; }
+.rvapp.dock-right .rv-propbar { order: 2; }
+.rvapp.dock-right .rv-selbar { order: 3; }
+.rvapp.dock-left .rv-seg, .rvapp.dock-right .rv-seg { width: 100%; justify-content: center; }
+.rvapp.dock-left .rv-toolbar .rv-grip, .rvapp.dock-right .rv-toolbar .rv-grip { grid-column: 1 / -1; width: 100%; height: 16px; cursor: default; }
+.rvapp.dock-left .rv-toolbar .rv-brk, .rvapp.dock-right .rv-toolbar .rv-brk { display: none; }
+.rvapp.dock-left .rv-toolbar .rv-sep, .rvapp.dock-right .rv-toolbar .rv-sep, .rvapp.dock-left .rv-propbar .rv-vsep, .rvapp.dock-right .rv-propbar .rv-vsep { grid-column: 1 / -1; width: auto; height: 1px; align-self: auto; margin: 3px 4px; background: rgba(255, 255, 255, 0.14); }
+.rvapp.dock-left .rv-propbar .rv-vsep, .rvapp.dock-right .rv-propbar .rv-vsep { background: var(--line); }
+.rvapp.dock-left .rv-toolbar .rv-tb, .rvapp.dock-right .rv-toolbar .rv-tb { width: var(--rbs); height: calc(var(--rbs) - 10px); }
+.rvapp.dock-left .rv-toolbar .rv-tb.wide, .rvapp.dock-right .rv-toolbar .rv-tb.wide { width: var(--rbs); padding: 0; }
+.rvapp.dock-left .rv-toolbar .rv-tb .rv-ico, .rvapp.dock-right .rv-toolbar .rv-tb .rv-ico { width: calc(var(--rbs) * 0.4); height: calc(var(--rbs) * 0.4); }
+.rvapp.dock-left .rv-toolbar .rv-pgind, .rvapp.dock-right .rv-toolbar .rv-pgind { grid-column: 1 / -1; width: 100%; justify-content: center; }
+.rvapp.dock-left .rv-propbar .rv-lbl, .rvapp.dock-right .rv-propbar .rv-lbl, .rvapp.dock-left .rv-selbar .tag, .rvapp.dock-right .rv-selbar .tag { grid-column: 1 / -1; padding: 0; text-align: center; }
+.rvapp.dock-left .rv-propbar .rv-lbl, .rvapp.dock-right .rv-propbar .rv-lbl { white-space: normal; line-height: 1.35; padding: 2px 4px; }
+.rvapp.dock-left .rv-propbar .rv-seg, .rvapp.dock-right .rv-propbar .rv-seg, .rvapp.dock-left .rv-selbar .rv-dir, .rvapp.dock-right .rv-selbar .rv-dir { grid-column: 1 / -1; justify-content: center; }
+.rvapp.dock-left .rv-propbar .rv-seg button, .rvapp.dock-right .rv-propbar .rv-seg button { white-space: nowrap; min-width: 0; flex: 1 1 auto; padding: 0 6px; }
+.rvapp.dock-left .rv-propbar .rv-sw, .rvapp.dock-right .rv-propbar .rv-sw, .rvapp.dock-left .rv-propbar input[type='color'], .rvapp.dock-right .rv-propbar input[type='color'] { width: 36px; height: 36px; }
+.rvapp.dock-left .rv-selbar .rv-sb, .rvapp.dock-right .rv-selbar .rv-sb { width: 100%; justify-content: center; padding: 0 6px; }
+
+/* 浮层：提示 / 弹层 */
+.rvapp .rv-toast { position: fixed; left: 50%; top: 66px; transform: translate(-50%, -12px); z-index: 60; background: rgba(26, 25, 23, 0.93); color: #fff; font-size: 13.5px; padding: 9px 16px; border-radius: 11px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; max-width: min(92vw, 560px); text-align: center; line-height: 1.5; }
+.rvapp .rv-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.rvapp.is-fs .rv-toast { top: 16px; }
+.rvapp .rv-hint { position: fixed; left: 50%; transform: translateX(-50%); top: 58px; z-index: 55; background: #fff; color: var(--ink); font-size: 12.5px; padding: 5px 10px 5px 14px; border-radius: 9px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06); display: flex; align-items: center; gap: 10px; max-width: min(94vw, 640px); line-height: 1.4; white-space: nowrap; }
+.rvapp .rv-hint b { font-weight: 600; }
+.rvapp .rv-hint button { font-size: 12px; color: var(--ink2); padding: 3px 8px; border-radius: 7px; background: #f1eee6; flex: 0 0 auto; }
+.rvapp .rv-pop-mask { position: fixed; inset: 0; z-index: 49; }
+.rvapp .rv-pop { position: fixed; right: 12px; top: 60px; z-index: 50; min-width: 250px; max-width: min(92vw, 340px); background: #fff; border-radius: 14px; box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.07); padding: 8px; max-height: calc(100vh - 76px); overflow: auto; }
+.rvapp .rv-pop h4 { font-size: 12px; font-weight: 600; color: var(--ink2); padding: 8px 10px 6px; }
+.rvapp .rv-pop .it { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border-radius: 10px; font-size: 14px; text-align: left; color: var(--ink); cursor: pointer; }
+.rvapp .rv-pop .it:hover { background: #f5f2ea; }
+.rvapp .rv-pop .it .rv-ico { width: 17px; height: 17px; stroke-width: 1.7; }
+.rvapp .rv-pop .it small { margin-left: auto; font-size: 11.5px; color: var(--ink3); }
+.rvapp .rv-pop .it .x { margin-left: auto; font-size: 12px; color: #c2402a; padding: 3px 8px; border-radius: 7px; background: #fbece9; }
+.rvapp .rv-pop .empty { padding: 16px 10px; font-size: 13px; color: var(--ink3); text-align: center; }
+.rvapp .rv-pop .empty b { color: var(--ink); }
+.rvapp .rv-pop kbd { font: 11.5px var(--mono); background: #f1eee6; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--ink2); }
+.rvapp .rv-pop .keys { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; padding: 6px 10px 10px; font-size: 13px; align-items: center; }
+
+/* 全屏讲评态 */
+.rvapp .rv-fspill { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 45; display: none; align-items: center; gap: 4px; padding: 5px; border-radius: 14px; background: rgba(26, 25, 23, 0.9); color: var(--bar-txt); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); opacity: 0.42; transition: opacity 0.2s; }
+.rvapp .rv-fspill:hover, .rvapp .rv-fspill:active { opacity: 1; }
+.rvapp .rv-fspill span { min-width: 56px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rvapp .rv-fspill button { height: 38px; min-width: 38px; padding: 0 10px; border-radius: 10px; font-size: 13px; color: inherit; display: inline-flex; align-items: center; gap: 5px; justify-content: center; }
+.rvapp .rv-fspill button:hover { background: rgba(255, 255, 255, 0.14); }
+.rvapp.is-fs .rv-top { display: none; }
+.rvapp.is-fs .rv-stage { inset: 0; }
+.rvapp.is-fs .rv-fspill { display: flex; }
+.rvapp.is-fs .rv-hint { top: 16px; }
+.rvapp.is-fs.dock-left .rv-dock, .rvapp.is-fs.dock-right .rv-dock { top: 8px; max-height: calc(100vh - 22px); }
+.rvapp .rv-banner { position: fixed; left: 50%; top: 58px; transform: translateX(-50%); z-index: 56; display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 11px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16); max-width: 92vw; }
+.rvapp .rv-banner.offline { background: #fdeaea; border: 1px solid #f0c4c4; color: #9c1f1f; }
+.rvapp .rv-banner .rv-ico { width: 15px; height: 15px; }
+
+/* 窄屏 */
+@media (max-width: 820px) {
+  .rvapp .rv-doc span { display: none; }
+  .rvapp .rv-brand span { display: none; }
+  .rvapp .rv-save span { display: none; }
+  .rvapp .rv-tb { font-size: 10.5px; }
+  .rvapp .rv-lbl { display: none; }
+}
+@media (max-width: 560px) {
+  .rvapp .rv-doc { display: none; }
+  .rvapp .rv-chip span { display: none; }
+}
 
 /* ---------- errbook ---------- */
 .err-grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
