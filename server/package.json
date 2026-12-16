@@ -1,0 +1,22 @@
+{
+  "name": "paper-server",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "试卷讲评系统后端（Fastify + node:sqlite）",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "cli": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "fastify": "^5.2.0",
+    "jszip": "^3.10.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
