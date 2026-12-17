@@ -55,18 +55,29 @@ export function createSession(userId: string, remember: boolean): { token: strin
   return { token, expiresAt, maxAge };
 }
 
+function isHttpsReq(req: any): boolean {
+  const proto = req?.headers?.['x-forwarded-proto'] || req?.protocol || '';
+  return String(proto).split(',')[0].trim() === 'https';
+}
+
 export function setSessionCookie(reply: any, req: any, token: string, maxAge: number): void {
+  const isHttps = isHttpsReq(req);
   reply.setCookie(COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: req.protocol === 'https',
+    sameSite: isHttps ? 'none' : 'lax',
+    secure: isHttps,
     path: '/',
     maxAge,
   });
 }
 
-export function clearSessionCookie(reply: any): void {
-  reply.clearCookie(COOKIE_NAME, { path: '/' });
+export function clearSessionCookie(reply: any, req?: any): void {
+  const isHttps = isHttpsReq(req);
+  reply.clearCookie(COOKIE_NAME, {
+    path: '/',
+    sameSite: isHttps ? 'none' : 'lax',
+    secure: isHttps,
+  });
 }
 
 export function currentSession(req: any): { user: any; sessionId: string } | null {

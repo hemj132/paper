@@ -113,7 +113,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
   app.post('/api/auth/logout', async (req, reply) => {
     const s = currentSession(req);
     if (s) run('UPDATE sessions SET revoked_at = ? WHERE id = ?', nowIso(), s.sessionId);
-    clearSessionCookie(reply);
+    clearSessionCookie(reply, req);
     reply.code(204).send();
   });
 

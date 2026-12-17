@@ -1,0 +1,16 @@
+{
+  "name": "paper-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "试卷讲评系统",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run build && node server/dist/index.js",
+    "build": "npm run build --workspace=paper-web && npm run build --workspace=paper-server",
+    "start": "node server/dist/index.js",
+    "lint": "npx tsc -p server/tsconfig.json --noEmit && npx tsc -p web/tsconfig.json --noEmit"
+  }
+}

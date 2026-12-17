@@ -46,12 +46,13 @@ export default defineConfig({
     }),
   ],
   server: {
-    port: 5173,
+    host: '0.0.0.0',
+    port: 3000,
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:8177',
+        target: 'http://127.0.0.1:3000',
         changeOrigin: true,
-        headers: { Origin: 'http://127.0.0.1:8177' },
+        headers: { Origin: 'http://127.0.0.1:3000' },
       },
     },
   },

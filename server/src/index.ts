@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import Fastify from 'fastify';
 import cookie from '@fastify/cookie';
 import { ZodError } from 'zod';
@@ -12,9 +15,32 @@ import { miscRoutes } from './routes/misc.js';
 import { all, run } from './db.js';
 import { gcBlob } from './blobs.js';
 
-const HOST = process.env.HOST || '127.0.0.1';
-const PORT = Number(process.env.PORT || 8177);
+const HOST = process.env.HOST || '0.0.0.0';
+const PORT = Number(process.env.PORT || 3000);
 const BINARY_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp', 'image/jpg'];
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WEB_DIST = path.resolve(__dirname, '../../web/dist');
+
+const MIME_TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.wasm': 'application/wasm',
+  '.traineddata': 'application/octet-stream',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.txt': 'text/plain; charset=utf-8',
+};
 
 const app = Fastify({
   logger: { level: process.env.LOG_LEVEL || 'info' },
@@ -83,6 +109,40 @@ await app.register(importRoutes);
 await app.register(paperRoutes);
 await app.register(noteRoutes);
 await app.register(miscRoutes);
+
+// 静态资源与 SPA 回退（由同一进程在 3000 端口托管 web/dist）
+app.setNotFoundHandler(async (req, reply) => {
+  const urlPath = (req.url || '/').split('?')[0];
+  if (urlPath.startsWith('/api/') || urlPath === '/api' || (req.method !== 'GET' && req.method !== 'HEAD')) {
+    return reply.code(404).send({ error: { code: 'NOT_FOUND', message: '接口不存在', details: {} } });
+  }
+  if (!fs.existsSync(WEB_DIST)) {
+    return reply.code(503).send({ error: { code: 'WEB_NOT_BUILT', message: '前端资源尚未构建', details: {} } });
+  }
+  const relPath = decodeURIComponent(urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, ''));
+  const candidate = path.resolve(WEB_DIST, relPath);
+  let target: string | null = null;
+  if ((candidate === WEB_DIST || candidate.startsWith(WEB_DIST + path.sep)) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+    target = candidate;
+  } else if (!path.extname(relPath)) {
+    const indexHtml = path.join(WEB_DIST, 'index.html');
+    if (fs.existsSync(indexHtml)) target = indexHtml;
+  }
+  if (!target) {
+    return reply.code(404).send({ error: { code: 'NOT_FOUND', message: '资源不存在', details: {} } });
+  }
+  const ext = path.extname(target).toLowerCase();
+  const mime = MIME_TYPES[ext] || 'application/octet-stream';
+  const baseName = path.basename(target);
+  if (baseName === 'index.html' || baseName === 'sw.js' || baseName === 'registerSW.js') {
+    reply.header('Cache-Control', 'no-cache');
+  } else if (target.includes(`${path.sep}assets${path.sep}`)) {
+    reply.header('Cache-Control', 'public, max-age=31536000, immutable');
+  }
+  reply.header('Content-Type', mime);
+  if (req.method === 'HEAD') return reply.code(200).send();
+  return reply.send(fs.readFileSync(target));
+});
 
 // 启动时：播种 + 清理超过 24 小时的导入草稿
 seed();

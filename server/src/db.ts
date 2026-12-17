@@ -1,11 +1,13 @@
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { DatabaseSync } = require('node:sqlite');
 
-export const DATA_DIR = process.env.PAPER_DATA_DIR || '/srv/paper/data';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+export const DATA_DIR = process.env.PAPER_DATA_DIR || path.resolve(__dirname, '..', 'data');
 export const BLOB_DIR = path.join(DATA_DIR, 'blobs');
 export const DB_PATH = path.join(DATA_DIR, 'paper.db');
 fs.mkdirSync(BLOB_DIR, { recursive: true });
