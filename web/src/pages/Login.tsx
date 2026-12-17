@@ -15,26 +15,6 @@ export function AuthAside(): React.ReactElement {
           <br />
           把讲评留在本子上。
         </h1>
-        <p>导入试卷 → 手写批注与几何图形 → 全屏投屏讲评 → 按题号抽错题组卷导出。同一个试卷，多位老师各写各的笔记。</p>
-        <div className="auth-feats">
-          <span>
-            <b>PDF / 图片</b>导入，自动裁边、提取文本层、识别题号
-          </span>
-          <span>
-            批注与卷面<b>分层</b>，橡皮只擦批注
-          </span>
-          <span>
-            <b>全屏讲评态</b>，变更后 1.8 秒自动保存
-          </span>
-          <span>
-            一份试卷挂<b>多份独立笔记</b>，可见即可复制新建
-          </span>
-        </div>
-      </div>
-      <div className="auth-meta">
-        <span>HTTPS · 全站加密</span>
-        <span>支持 10 人以上共用</span>
-        <span>笔迹矢量存储 · 按需重绘</span>
       </div>
     </aside>
   );
@@ -79,8 +59,7 @@ export default function Login(): React.ReactElement {
       <AuthAside />
       <main className="auth-main">
         <form className="form" onSubmit={submit}>
-          <h2>登录</h2>
-          <p className="sub">邮箱或用户名都可以作为登录标识</p>
+          <h2 style={{ marginBottom: 24 }}>登录</h2>
           {err ? (
             <div className="callout bad" style={{ marginBottom: 14 }}>
               {err}
@@ -125,9 +104,6 @@ export default function Login(): React.ReactElement {
           </button>
           <div className="foot">
             没有账号？<Link to="/register" className="link">凭邀请码注册</Link>
-          </div>
-          <div className="callout" style={{ marginTop: 18 }}>
-            忘记密码无法自助找回，请联系系统管理员或运维重置密码。
           </div>
         </form>
       </main>

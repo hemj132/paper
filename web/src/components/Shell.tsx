@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { useMe } from '../auth';
@@ -23,8 +23,10 @@ export function Brand(): React.ReactElement {
 export function Shell(props: { crumb?: React.ReactNode; children: React.ReactNode; right?: React.ReactNode }): React.ReactElement {
   const me = useMe();
   const nav = useNavigate();
+  const loc = useLocation();
   const qc = useQueryClient();
   const user = me.data;
+  const onAccount = loc.pathname.startsWith('/account');
 
   async function logout() {
     try {
@@ -41,20 +43,26 @@ export function Shell(props: { crumb?: React.ReactNode; children: React.ReactNod
     <div className="shell">
       <header className="topbar">
         <Brand />
-        {props.crumb ? <div className="crumb">{props.crumb}</div> : null}
+        {props.crumb ? (
+          <div className="crumb">{props.crumb}</div>
+        ) : (
+          <nav className="topnav" aria-label="主导航">
+            <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              工作台
+            </NavLink>
+            <NavLink to="/errbook" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              错题集
+            </NavLink>
+          </nav>
+        )}
         <span className="grow" />
         {props.right}
-        <Link to="/upload" className="btn sm">
+        <Link to="/upload" className="btn primary sm">
           <Icon name="upload" size={14} /> 上传试卷
         </Link>
-        <Link to="/errbook" className="btn sm">
-          <Icon name="book" size={14} /> 错题集
-        </Link>
-        <Link to="/account" className="btn sm ghost" title="账号与设置">
-          <span className="avatar" style={{ width: 22, height: 22, fontSize: 11 }}>
-            {user?.username?.slice(0, 1) || '我'}
-          </span>
-          {user?.username || '账号'}
+        <Link to="/account" className={`user-chip${onAccount ? ' active' : ''}`} title="账号与设置">
+          <span className="avatar">{user?.username?.slice(0, 1) || '我'}</span>
+          <span className="uname">{user?.username || '账号'}</span>
         </Link>
         <button className="icon-btn" title="退出登录" onClick={logout}>
           <Icon name="logout" size={15} />

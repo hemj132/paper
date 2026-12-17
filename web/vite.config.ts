@@ -12,8 +12,8 @@ export default defineConfig({
         name: '试卷讲评系统',
         short_name: '试卷讲评',
         description: '把试卷搬上大屏，把讲评留在本子上。',
-        theme_color: '#1C1B18',
-        background_color: '#E6E2D9',
+        theme_color: '#F8FAFC',
+        background_color: '#FFFFFF',
         display: 'standalone',
         start_url: '/',
         icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
@@ -47,7 +47,13 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
-    proxy: { '/api': 'http://127.0.0.1:8177' },
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8177',
+        changeOrigin: true,
+        headers: { Origin: 'http://127.0.0.1:8177' },
+      },
+    },
   },
   build: {
     outDir: 'dist',

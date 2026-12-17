@@ -12,7 +12,7 @@ export default function Register(): React.ReactElement {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [inviteCode, setInviteCode] = useState('');
-  const [className, setClassName] = useState('');
+  const [className, setClassName] = useState('1');
   const [grade, setGrade] = useState('九年级');
   const [err, setErr] = useState('');
   const [inviteErr, setInviteErr] = useState(false);
@@ -64,8 +64,7 @@ export default function Register(): React.ReactElement {
     <div className="auth">
       <main className="auth-main">
         <form className="form" onSubmit={submit}>
-          <h2>注册</h2>
-          <p className="sub">凭邀请码创建账号，一个邀请码最多放行 5 人</p>
+          <h2 style={{ marginBottom: 24 }}>注册</h2>
           {err ? (
             <div className="callout bad" style={{ marginBottom: 14 }}>
               {err}
@@ -75,7 +74,6 @@ export default function Register(): React.ReactElement {
             <label>
               <b>邮箱</b>
               <span className="req">必填</span>
-              <span className="opt">仅作登录标识，不能用于找回密码</span>
             </label>
             <input className="input" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="li@school.edu.cn" autoComplete="email" />
           </div>
@@ -83,7 +81,6 @@ export default function Register(): React.ReactElement {
             <label>
               <b>用户名</b>
               <span className="req">必填</span>
-              <span className="opt">全局唯一 · 2–20 个字符</span>
             </label>
             <input className="input" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="李老师" autoComplete="nickname" />
           </div>
@@ -91,7 +88,6 @@ export default function Register(): React.ReactElement {
             <label>
               <b>密码</b>
               <span className="req">必填</span>
-              <span className="opt">不少于 8 位</span>
             </label>
             <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="至少 8 位" autoComplete="new-password" />
           </div>
@@ -112,17 +108,17 @@ export default function Register(): React.ReactElement {
             <div className="field">
               <label>
                 <b>班级</b>
-                <span className="opt">选填 · 仅数字，如 3</span>
+                <span className="opt">选填</span>
               </label>
-              <input
-                className="input"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                maxLength={4}
-                value={className}
-                onChange={(e) => setClassName(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                placeholder="如 3"
-              />
+              <select className="select" value={className} onChange={(e) => setClassName(e.target.value)}>
+                <option value=""></option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
             </div>
             <div className="field">
               <label>
@@ -142,9 +138,6 @@ export default function Register(): React.ReactElement {
           </button>
           <div className="foot">
             已有账号？<Link to="/login" className="link">去登录</Link>
-          </div>
-          <div className="callout" style={{ marginTop: 18 }}>
-            邀请码是唯一的注册门槛：一旦外泄，任何人都能注册。请勿转发到公开群。
           </div>
         </form>
       </main>

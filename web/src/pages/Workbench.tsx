@@ -180,7 +180,7 @@ export default function Workbench(): React.ReactElement {
             <button className="btn sm" onClick={() => nav(`/papers/${p.id}`)}>
               打开
             </button>
-            <button className="btn sm primary" onClick={() => openNewNote(p)}>
+            <button className="btn sm soft" onClick={() => openNewNote(p)}>
               <Icon name="plus" size={13} /> 新建笔记
             </button>
           </div>
@@ -303,9 +303,6 @@ export default function Workbench(): React.ReactElement {
           ) : null}
 
           <div style={{ flex: 1 }} />
-          <div className="callout small" style={{ margin: '10px 4px' }}>
-            文件夹只用于归类，不承载权限；其内存档的可见性各自独立。
-          </div>
         </aside>
 
         <main className="main">
@@ -325,7 +322,7 @@ export default function Workbench(): React.ReactElement {
               <option value="type">按类型</option>
             </select>
             <span className="grow" />
-            <Link to={folderId && folderId !== 'root' ? `/upload?folderId=${folderId}` : '/upload'} className="btn sm primary">
+            <Link to={folderId && folderId !== 'root' ? `/upload?folderId=${folderId}` : '/upload'} className="btn sm">
               <Icon name="upload" size={14} /> 上传试卷
             </Link>
           </div>
@@ -501,9 +498,6 @@ export default function Workbench(): React.ReactElement {
       >
         {noteModal ? (
           <>
-            <div className="callout" style={{ marginBottom: 14 }}>
-              共享这份试卷的底图，不复制底图；新笔记归属我，可见性默认「其他人可见」。
-            </div>
             <div className="field">
               <label>
                 <b>笔记名称</b>

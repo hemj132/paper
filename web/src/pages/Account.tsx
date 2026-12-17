@@ -142,7 +142,7 @@ export default function Account(): React.ReactElement {
                 {user?.grade ? ` · ${user.grade}` : ''}
               </div>
               <div className="dim small mt8">
-                账号 ID：<span className="mono">{user?.id || '–'}</span>（注册时生成，不可变） · 角色：{user?.role === 'admin' ? '管理员' : '普通用户'}
+                账号 ID：<span className="mono">{user?.id || '–'}</span> · 角色：{user?.role === 'admin' ? '管理员' : '普通用户'}
                 {user?.inviteCode ? ` · 邀请码 ${user.inviteCode}` : ''}
               </div>
             </div>
@@ -202,7 +202,6 @@ export default function Account(): React.ReactElement {
               </div>
             </div>
             <div className="row">
-              <span className="hint">账号 ID 在注册时生成且不可变，改名不影响存档归属。</span>
               <span className="grow" />
               <button className="btn primary" type="submit" disabled={savingProfile}>
                 {savingProfile ? '保存中…' : '保存资料'}
@@ -249,14 +248,14 @@ export default function Account(): React.ReactElement {
                 </div>
               </div>
             </div>
-            <div className="hint">密码加盐哈希存储，任何位置（含日志与接口响应）不出现明文。修改成功后其他设备上的会话将立即失效。</div>
+            <div className="hint">修改成功后，其他设备上的会话将立即失效。</div>
           </form>
         </div>
 
         <div className="card mt16">
           <h3>数据与备份</h3>
           <p className="hint" style={{ marginBottom: 12 }}>
-            把名下所有试卷与笔记打包下载（含底图与笔迹），用于本地留存或迁移。备份能力不依赖管理员特权，每个用户都能导出自己的全部存档。
+            打包下载名下所有试卷与笔记，用于本地留存或迁移。
           </p>
           <div className="row wrap">
             <a className="btn" href="/api/me/export?format=zip">
@@ -282,24 +281,17 @@ export default function Account(): React.ReactElement {
               清理本机缓存
             </button>
           </div>
-          <div className="callout mt12 small">
-            缓存按账号 ID 隔离存储（IndexedDB），退出登录时会清除本机缓存，避免下一位登录者读到上一位的私有笔记。存档树与所有读取入口始终以服务端为准。
-          </div>
         </div>
 
         <div className="card mt16">
           <h3>关于与快捷键</h3>
           <dl className="kv">
             <dt>产品</dt>
-            <dd>试卷讲评系统 · v1.0（React + Fastify + SQLite）</dd>
+            <dd>试卷讲评系统 · v1.0</dd>
             <dt>自动保存</dt>
-            <dd>讲评画布变更后 1.8 秒写入服务端；失败时保留本机副本并可点击重试</dd>
-            <dt>共用</dt>
-            <dd>支持多位老师共用同一链接，同一试卷各写各的笔记，互不覆盖</dd>
+            <dd>讲评笔记自动保存；失败时保留本机副本并可重试</dd>
             <dt>快捷键</dt>
             <dd>讲评页：S 选择 · P 画笔 · M 高亮 · E 橡皮 · F 全屏 · 0 适应窗口 · R / Shift+R 旋转 15° · PageUp/PageDown 翻页 · Ctrl+Z 撤销 · Delete 删除选中</dd>
-            <dt>忘记密码</dt>
-            <dd>系统不验证邮箱真实性，没有自助找回；请联系系统管理员或运维重置密码。</dd>
           </dl>
         </div>
       </div>

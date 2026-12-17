@@ -2486,7 +2486,7 @@ export default function Review(): React.ReactElement {
           </div>
         </div>
         <div className="callout">
-          「另存为新笔记」会连同当前笔迹一起复制为新笔记，归属你本人；与原笔记不再有任何关联（不联动、不回写、不记录来源）。一份试卷下的多份笔记各自独立设置可见性，不随试卷联动。
+          「另存为新笔记」会复制当前笔迹，生成一份属于你的独立笔记。
         </div>
         <div className="hint mt8">
           快捷键：S 选择 · V 浏览 · B 画笔 · H 高亮 · L 直线 · C 圆 · P 抛物线 · E 橡皮 · Q 选题 · F 全屏 · 0 适应窗口 · R / Shift+R 旋转 15° · PageUp/PageDown 翻页 · D 工具条靠边 · Ctrl+Z 撤销

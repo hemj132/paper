@@ -840,7 +840,7 @@ export default function Upload(): React.ReactElement {
               />
               <Icon name="upload" size={28} />
               <div style={{ fontSize: 15, fontWeight: 500, margin: '10px 0 4px' }}>把 PDF 或图片拖到这里，或点击选择文件</div>
-              <div className="hint">支持 PDF 与常见图片格式；大试卷会逐页解码并限制画布宽度，不会一次塞满内存</div>
+              <div className="hint">支持 PDF 与常见图片格式</div>
             </div>
 
             {files.length > 0 ? (
@@ -875,7 +875,7 @@ export default function Upload(): React.ReactElement {
                 </label>
                 <label className="checkline">
                   <input type="checkbox" checked={options.ocr} onChange={(e) => setOptions({ ...options, ocr: e.target.checked })} />
-                  OCR 识别（按需）—— 文本层识别不到题号的页面自动走 Tesseract.js（chi_sim + eng），语言包已内置，无需联网
+                  OCR 识别（按需）—— 文本层识别不到题号的页面自动识别
                 </label>
               </div>
               <div className="row mt16">
@@ -1051,9 +1051,6 @@ export default function Upload(): React.ReactElement {
                   })}
                 </div>
               )}
-              <div className="callout mt12 small">
-                题号采用「章 / 大题 → 章内题号」两级结构：自动识别「一、选择题」「第一章」等标题作为一级，题号在各章内从 1 开始；可手动修改章名、题号或补入。每题裁剪范围为该题起始行到下一题起始行，按整行宽度保留配图。
-              </div>
             </div>
             <div className="row mt16" style={{ justifyContent: 'flex-end' }}>
               <button className="btn" onClick={() => setStep(2)} disabled={busy}>
@@ -1146,7 +1143,7 @@ export default function Upload(): React.ReactElement {
                 </div>
               </div>
               <div className="callout">
-                上传的试卷归属当前账号；文件夹只做归类，不承载权限。导入完成后可以直接在这份试卷上新建笔记，也可以先回工作台，稍后再批注。
+                导入完成后可以直接新建笔记，也可以稍后再批注。
               </div>
             </div>
 

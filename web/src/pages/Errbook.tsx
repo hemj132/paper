@@ -501,7 +501,7 @@ export default function Errbook(): React.ReactElement {
             <div className="card">
               <h3>勾选试卷</h3>
               <div className="hint" style={{ marginBottom: 8 }}>
-                勾选状态可跨卷组卷；他人可见试卷的题目也允许勾选导出（只取底图原题，不含他人批注）。
+                可跨试卷勾选题目；导出时只取原题，不含他人批注。
               </div>
               {docs.isLoading ? (
                 <Spinner />
@@ -571,9 +571,6 @@ export default function Errbook(): React.ReactElement {
                   />
                   附上我的批注（默认关闭）
                 </label>
-              </div>
-              <div className="callout mt12 small">
-                只导原题，不含他人手写批注（取自试卷底图）；1:1 像素裁剪，不降到逻辑宽度；按整行宽度裁剪，保留配图与几何图形。
               </div>
               <button className="btn primary block mt12" disabled={exporting || selectionList.length === 0} onClick={doExport}>
                 {exporting ? exportMsg || '导出中…' : `导出 ${opts.format === 'pdf' ? 'PDF' : 'Word'}（${selectionList.length} 题）`}
@@ -710,9 +707,6 @@ export default function Errbook(): React.ReactElement {
                     ))}
                   </div>
                 )}
-                {(items.data?.items?.length || 0) > 12 ? (
-                  <div className="hint mt8">其余 {(items.data?.items?.length || 0) - 12} 题在导出文件中按「试卷勾选顺序 + 题号升序」排列。</div>
-                ) : null}
               </div>
             ) : null}
           </div>

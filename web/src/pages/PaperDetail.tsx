@@ -250,7 +250,7 @@ export default function PaperDetail(): React.ReactElement {
             <div className="callout warn" style={{ marginTop: 14 }}>
               <Icon name="warn" size={15} />
               <span>
-                其下已有他人笔记，这份试卷<b>不可删除、不可隐藏</b>，防止他人笔记失去底图。（仅当他人笔记非空且近 30 天内有编辑时才锁定）
+                其下已有他人笔记，这份试卷<b>不可删除、不可隐藏</b>。
               </span>
             </div>
           ) : null}
@@ -258,7 +258,7 @@ export default function PaperDetail(): React.ReactElement {
             <div className="callout" style={{ marginTop: 14 }}>
               <Icon name="eye" size={15} />
               <span>
-                这是 {p.owner.name} 的试卷，底图只读共享。你可以在它上面新建自己的笔记，或基于他人可见笔记复制新建，但无法修改或删除这份试卷。
+                这是 {p.owner.name} 的试卷。你可以在上面新建自己的笔记，但无法修改或删除这份试卷。
               </span>
             </div>
           ) : null}
@@ -435,7 +435,6 @@ export default function PaperDetail(): React.ReactElement {
         <div className="field" style={{ marginBottom: 0 }}>
           <label>
             <b>文件夹</b>
-            <span className="opt">文件夹是每账号私有视图，不承载权限</span>
           </label>
           <select className="select" value={folderSel} onChange={(e) => setFolderSel(e.target.value)}>
             <option value="">未归类（根层级）</option>
@@ -465,7 +464,7 @@ export default function PaperDetail(): React.ReactElement {
         }
       >
         <div className="callout bad" style={{ marginBottom: 12 }}>
-          删除后，这份试卷及其下<b>所有笔记</b>（含他人的）都会写入删除墓碑，所有设备上都将无法再访问，且<b>不可恢复</b>。
+          删除后，这份试卷及其下<b>所有笔记</b>（含他人的）都将无法再访问，且<b>不可恢复</b>。
         </div>
         <p style={{ fontSize: 13.5 }}>
           确定要删除「<b>{p.title}</b>」吗？
@@ -520,9 +519,6 @@ export default function PaperDetail(): React.ReactElement {
           </>
         }
       >
-        <div className="callout" style={{ marginBottom: 14 }}>
-          共享这份试卷的底图，不复制底图；新笔记归属我，可见性默认「其他人可见」。
-        </div>
         <div className="field">
           <label>
             <b>笔记名称</b>
